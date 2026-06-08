@@ -1,0 +1,36 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/foundation.dart';
+import 'jwt_interceptor.dart';
+import 'refresh_token_interceptor.dart';
+
+// Provide the base URL based on environment
+final baseUrlProvider = Provider<String>((ref) {
+  // Use 10.0.2.2 for Android emulator testing against localhost
+  return 'http://10.0.2.2:8080/api/v1'; 
+});
+
+final dioProvider = Provider<Dio>((ref) {
+  final baseUrl = ref.watch(baseUrlProvider);
+  
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: baseUrl,
+      connectTimeout: const Duration(seconds: 15),
+      receiveTimeout: const Duration(seconds: 15),
+    ),
+  );
+
+  dio.interceptors.addAll([
+    JwtInterceptor(ref),
+    RefreshTokenInterceptor(dio: dio, ref: ref),
+    if (kDebugMode)
+      LogInterceptor(
+        requestBody: true,
+        responseBody: true,
+        logPrint: (obj) => debugPrint(obj.toString()),
+      ),
+  ]);
+
+  return dio;
+});
