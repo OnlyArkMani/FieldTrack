@@ -1,5 +1,5 @@
-import '../../data/datasources/compliance/compliance_remote_data_source.dart';
-import '../../data/models/compliance/compliance_dto.dart';
+import '../../../data/datasources/compliance/compliance_remote_data_source.dart';
+import '../../../data/models/compliance/compliance_dto.dart';
 
 class ComplianceRepository {
   final ComplianceRemoteDataSource _api;

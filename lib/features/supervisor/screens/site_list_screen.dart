@@ -29,7 +29,7 @@ class _SiteListScreenState extends ConsumerState<SiteListScreen> {
   }
 
   List<SiteModel> get _filtered {
-    return <dynamic>[].where((s) {
+    return <SiteModel>[].where((s) {
       final matchesType = _selectedFilter == null || s.type == _selectedFilter;
       final matchesActive = !_activeOnly || s.isActive;
       final matchesQuery = _query.isEmpty ||
@@ -40,7 +40,7 @@ class _SiteListScreenState extends ConsumerState<SiteListScreen> {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
@@ -183,21 +183,21 @@ class _SiteListScreenState extends ConsumerState<SiteListScreen> {
                     _KpiTile(
                         label: 'Active',
                         value:
-                            '${<dynamic>[].where((s) => s.isActive).length}',
+                            '${<SiteModel>[].where((s) => s.isActive).length}',
                         color: AppColors.success500,
                         icon: Icons.check_circle_rounded,
                         isDark: isDark),
                     _KpiTile(
                         label: 'Breaches',
                         value:
-                            '${<dynamic>[].fold(0, (s, e) => s + e.breachesToday)}',
+                            '${<SiteModel>[].fold(0, (int s, e) => s + e.breachesToday)}',
                         color: AppColors.dangerRose,
                         icon: Icons.warning_rounded,
                         isDark: isDark),
                     _KpiTile(
                         label: 'On Site Now',
                         value:
-                            '${<dynamic>[].fold(0, (s, e) => s + e.currentEmployees)}',
+                            '${<SiteModel>[].fold(0, (int s, e) => s + e.currentEmployees)}',
                         color: AppColors.teal500,
                         icon: Icons.person_pin_rounded,
                         isDark: isDark),
@@ -247,7 +247,7 @@ class _SiteListScreenState extends ConsumerState<SiteListScreen> {
 
 // ─── Site Card ────────────────────────────────────────────────────────────────
 
-class _SiteCard extends ConsumerWidget {
+class _SiteCard extends StatelessWidget {
   final SiteModel site;
   final bool isDark;
   final VoidCallback onTap;
@@ -256,7 +256,7 @@ class _SiteCard extends ConsumerWidget {
       {required this.site, required this.isDark, required this.onTap});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final complianceColor = site.complianceRate >= 90
         ? AppColors.success500
         : site.complianceRate >= 70
@@ -512,7 +512,7 @@ Color _siteTypeColor(SiteType type) {
 
 // ─── Sub-widgets ─────────────────────────────────────────────────────────────
 
-class _FilterChip extends ConsumerWidget {
+class _FilterChip extends StatelessWidget {
   final String label;
   final IconData? icon;
   final bool isSelected;
@@ -530,7 +530,7 @@ class _FilterChip extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final active = color ?? AppColors.primary600;
     return GestureDetector(
       onTap: onTap,
@@ -572,7 +572,7 @@ class _FilterChip extends ConsumerWidget {
   }
 }
 
-class _KpiTile extends ConsumerWidget {
+class _KpiTile extends StatelessWidget {
   final String label;
   final String value;
   final Color color;
@@ -587,7 +587,7 @@ class _KpiTile extends ConsumerWidget {
       required this.isDark});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       width: 110,
       margin: const EdgeInsets.only(right: AppSpacing.s3),
@@ -615,7 +615,7 @@ class _KpiTile extends ConsumerWidget {
   }
 }
 
-class _StatPill extends ConsumerWidget {
+class _StatPill extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color color;
@@ -628,7 +628,7 @@ class _StatPill extends ConsumerWidget {
       required this.isDark});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       padding:
           const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -648,12 +648,12 @@ class _StatPill extends ConsumerWidget {
   }
 }
 
-class _StatusBadge extends ConsumerWidget {
+class _StatusBadge extends StatelessWidget {
   final bool isActive;
   const _StatusBadge({required this.isActive});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
@@ -687,12 +687,12 @@ class _StatusBadge extends ConsumerWidget {
   }
 }
 
-class _EmptyState extends ConsumerWidget {
+class _EmptyState extends StatelessWidget {
   final bool isDark;
   const _EmptyState({required this.isDark});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

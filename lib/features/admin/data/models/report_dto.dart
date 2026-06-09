@@ -4,7 +4,7 @@ part 'report_dto.freezed.dart';
 part 'report_dto.g.dart';
 
 @freezed
-class AttendanceReportDto with _ {
+class AttendanceReportDto with _$AttendanceReportDto {
   const factory AttendanceReportDto({
     required int totalEmployees,
     required int present,
@@ -13,22 +13,22 @@ class AttendanceReportDto with _ {
     required double attendanceRate,
   }) = _AttendanceReportDto;
 
-  factory AttendanceReportDto.fromJson(Map<String, dynamic> json) => _(json);
+  factory AttendanceReportDto.fromJson(Map<String, dynamic> json) => _$AttendanceReportDtoFromJson(json);
 }
 
 @freezed
-class ComplianceReportDto with _ {
+class ComplianceReportDto with _$ComplianceReportDto {
   const factory ComplianceReportDto({
     required double complianceScore,
     required int totalViolations,
     required int resolvedViolations,
   }) = _ComplianceReportDto;
 
-  factory ComplianceReportDto.fromJson(Map<String, dynamic> json) => _(json);
+  factory ComplianceReportDto.fromJson(Map<String, dynamic> json) => _$ComplianceReportDtoFromJson(json);
 }
 
 @freezed
-class TeamPerformanceReportDto with _ {
+class TeamPerformanceReportDto with _$TeamPerformanceReportDto {
   const factory TeamPerformanceReportDto({
     required String teamId,
     required String teamName,
@@ -37,5 +37,5 @@ class TeamPerformanceReportDto with _ {
     required int totalTasks,
   }) = _TeamPerformanceReportDto;
 
-  factory TeamPerformanceReportDto.fromJson(Map<String, dynamic> json) => _(json);
+  factory TeamPerformanceReportDto.fromJson(Map<String, dynamic> json) => _$TeamPerformanceReportDtoFromJson(json);
 }

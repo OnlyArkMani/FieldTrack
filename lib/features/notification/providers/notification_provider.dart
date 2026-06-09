@@ -20,7 +20,7 @@ class NotificationsNotifier extends StateNotifier<AsyncValue<List<NotificationRe
       if (response.success && response.data != null) {
         state = AsyncValue.data(response.data!.content);
       } else {
-        state = const AsyncValue.data<dynamic>[];
+        state = const AsyncValue.data([]);
       }
     } catch (e, st) {
       state = AsyncValue.error(e, st);

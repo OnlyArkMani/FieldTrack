@@ -11,6 +11,7 @@ import '../../../shared/models/employee_model.dart';
 
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/status_chip.dart';
+import '../presentation/providers/supervisor_provider.dart';
 
 class ComplianceOverviewScreen extends ConsumerWidget {
   const ComplianceOverviewScreen({super.key});
@@ -18,7 +19,7 @@ class ComplianceOverviewScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final snap = (ref.watch(complianceSnapshotProvider).valueOrNull ?? const ComplianceSnapshot(overallRate: 0, insideSite: 0, outsideSite: 0, gpsDisabled: 0, lowBattery: 0, noCheckIn: 0, violationsToday: 0, violationsThisWeek: 0, resolvedToday: 0));
+    final snap = (ref.watch(complianceSnapshotProvider).valueOrNull ?? const ComplianceSnapshot(totalTracked: 0, overallRate: 0, insideSite: 0, outsideSite: 0, gpsDisabled: 0, lowBattery: 0, noCheckIn: 0, violationsToday: 0, violationsThisWeek: 0, resolvedToday: 0));
 
     return Scaffold(
       backgroundColor:
@@ -555,7 +556,7 @@ class _WeeklyTrendChart extends ConsumerWidget {
               height: 160,
               child: CustomPaint(
                 painter: _TrendBarChartPainter(
-                  data: <dynamic>[],
+                  data: <Map<String, dynamic>>[],
                   isDark: isDark,
                 ),
                 size: Size.infinite,
@@ -846,8 +847,8 @@ class _RecentViolationsSection extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext ctx) {
-    final violations = <dynamic>[].take(4).toList();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final violations = <ViolationModel>[].take(4).toList();
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -908,7 +909,7 @@ class _RecentViolationsSection extends ConsumerWidget {
                       violation: v,
                       isDark: isDark,
                       onTap: () {
-                        ctx.push('/supervisor/compliance/violations/${v.id}');
+                        context.push('/supervisor/compliance/violations/${v.id}');
                       },
                       index: index,
                     ),

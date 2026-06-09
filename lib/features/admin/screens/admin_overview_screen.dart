@@ -184,7 +184,7 @@ class AdminOverviewScreen extends ConsumerWidget {
                           ],
                         ),
                       ),
-                      _AttendanceDonut(rate: <dynamic>[]),
+                      _AttendanceDonut(rate: 0.0),
                     ],
                   ),
                 ),

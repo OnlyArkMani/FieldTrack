@@ -1,5 +1,5 @@
-import '../data/datasources/report_remote_data_source.dart';
-import '../data/models/report_dto.dart';
+import '../../data/datasources/report_remote_data_source.dart';
+import '../../data/models/report_dto.dart';
 
 class ReportRepository {
   final ReportRemoteDataSource _api;

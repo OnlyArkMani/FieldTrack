@@ -19,6 +19,7 @@ class AttendanceRemoteDataSource {
     );
   }
 
+  // Backend: POST /api/v1/attendance/check-in
   Future<ApiResponseParser<ShiftResponse>> checkIn(CheckInRequest request) async {
     return _apiClient.post<ShiftResponse>(
       'attendance/check-in',
@@ -27,6 +28,7 @@ class AttendanceRemoteDataSource {
     );
   }
 
+  // Backend: POST /api/v1/attendance/check-out
   Future<ApiResponseParser<ShiftResponse>> checkOut(CheckOutRequest request) async {
     return _apiClient.post<ShiftResponse>(
       'attendance/check-out',

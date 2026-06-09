@@ -6,7 +6,7 @@ part of 'report_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$reportRepositoryHash() => r'c8dd213de7939959dbf4200ec3a6b1e1d4fbefbe';
+String _$reportRepositoryHash() => r'a4736bede17abfd65ca29279808420b92bfbcb39';
 
 /// See also [reportRepository].
 @ProviderFor(reportRepository)

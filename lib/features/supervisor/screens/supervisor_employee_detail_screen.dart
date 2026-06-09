@@ -7,6 +7,7 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/models/employee_model.dart';
+import '../presentation/providers/supervisor_provider.dart';
 
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/status_chip.dart';
@@ -53,12 +54,12 @@ class _SupervisorEmployeeDetailScreenState extends ConsumerState<SupervisorEmplo
       orElse: () => <dynamic>[].first,
     );
 
-    employeeAlerts = <dynamic>[]
+    employeeAlerts = <AlertModel>[]
         .where((a) => a.employeeName == employee.name)
         .toList();
 
     // Use subset of tasks as mock employee tasks
-    employeeTasks = <dynamic>[].take(3).toList();
+    employeeTasks = <TaskModel>[].take(3).toList();
   }
 
   @override
@@ -68,7 +69,7 @@ class _SupervisorEmployeeDetailScreenState extends ConsumerState<SupervisorEmplo
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
@@ -314,7 +315,7 @@ class _SupervisorEmployeeDetailScreenState extends ConsumerState<SupervisorEmplo
 
 // ─── Overview Tab ─────────────────────────────────────────────────────────────
 
-class _OverviewTab extends ConsumerWidget {
+class _OverviewTab extends StatelessWidget {
   final EmployeeModel employee;
   final AttendanceModel? attendance;
   final bool isDark;
@@ -324,9 +325,8 @@ class _OverviewTab extends ConsumerWidget {
     required this.attendance,
     required this.isDark,
   });
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.s4),
       children: [
@@ -377,7 +377,7 @@ class _OverviewTab extends ConsumerWidget {
 
 // ─── Activity & Tasks Tab ─────────────────────────────────────────────────────
 
-class _ActivityTab extends ConsumerWidget {
+class _ActivityTab extends StatelessWidget {
   final EmployeeModel employee;
   final List<TaskModel> tasks;
   final bool isDark;
@@ -387,9 +387,8 @@ class _ActivityTab extends ConsumerWidget {
     required this.tasks,
     required this.isDark,
   });
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.s4),
       children: [
@@ -437,14 +436,13 @@ class _ActivityTab extends ConsumerWidget {
 
 // ─── Alerts Tab ───────────────────────────────────────────────────────────────
 
-class _AlertsTab extends ConsumerWidget {
+class _AlertsTab extends StatelessWidget {
   final List<AlertModel> alerts;
   final bool isDark;
 
   const _AlertsTab({required this.alerts, required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     if (alerts.isEmpty) {
       return _EmptyAlertsState(isDark: isDark);
     }
@@ -469,15 +467,14 @@ class _AlertsTab extends ConsumerWidget {
 
 // ─── Section Header ───────────────────────────────────────────────────────────
 
-class _SectionHeader extends ConsumerWidget {
+class _SectionHeader extends StatelessWidget {
   final String title;
   final bool isDark;
   final Widget? trailing;
 
   const _SectionHeader({required this.title, required this.isDark}) : trailing = null;
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.s3),
       child: Row(
@@ -498,16 +495,15 @@ class _SectionHeader extends ConsumerWidget {
 
 // ─── Attendance Summary Card ──────────────────────────────────────────────────
 
-class _AttendanceSummaryCard extends ConsumerWidget {
+class _AttendanceSummaryCard extends StatelessWidget {
   final EmployeeModel employee;
   final AttendanceModel? attendance;
   final bool isDark;
 
   const _AttendanceSummaryCard(
       {required this.employee, required this.attendance, required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final attendanceColor = employee.attendancePercent >= 90
         ? AppColors.success500
         : employee.attendancePercent >= 75
@@ -615,14 +611,13 @@ class _AttendanceSummaryCard extends ConsumerWidget {
 
 // ─── GPS Health Card ─────────────────────────────────────────────────────────
 
-class _GpsHealthCard extends ConsumerWidget {
+class _GpsHealthCard extends StatelessWidget {
   final EmployeeModel employee;
   final bool isDark;
 
   const _GpsHealthCard({required this.employee, required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final batteryColor = employee.batteryPercent > 50
         ? AppColors.success500
         : employee.batteryPercent > 20
@@ -797,7 +792,7 @@ class _GpsHealthCard extends ConsumerWidget {
 
 // ─── Compliance Card ─────────────────────────────────────────────────────────
 
-class _ComplianceCard extends ConsumerWidget {
+class _ComplianceCard extends StatelessWidget {
   final EmployeeModel employee;
   final bool isDark;
 
@@ -810,9 +805,8 @@ class _ComplianceCard extends ConsumerWidget {
   bool get _isCompliant =>
       employee.status == EmployeeStatus.insideZone ||
       employee.status == EmployeeStatus.active;
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final complianceColor =
         _isBreach ? AppColors.dangerRose : AppColors.success500;
     final complianceLabel = _isBreach
@@ -897,7 +891,7 @@ class _ComplianceCard extends ConsumerWidget {
   }
 }
 
-class _ComplianceStat extends ConsumerWidget {
+class _ComplianceStat extends StatelessWidget {
   final String label;
   final String value;
   final Color color;
@@ -908,9 +902,8 @@ class _ComplianceStat extends ConsumerWidget {
       required this.value,
       required this.color,
       required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Expanded(
       child: Column(
         children: [
@@ -927,14 +920,13 @@ class _ComplianceStat extends ConsumerWidget {
 
 // ─── Assigned Site Card ──────────────────────────────────────────────────────
 
-class _AssignedSiteCard extends ConsumerWidget {
+class _AssignedSiteCard extends StatelessWidget {
   final EmployeeModel employee;
   final bool isDark;
 
   const _AssignedSiteCard({required this.employee, required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     // Match to a site in MockData
     final site = <dynamic>[].firstWhere(
       (s) => s.name == employee.assignedSite,
@@ -1039,14 +1031,13 @@ class _AssignedSiteCard extends ConsumerWidget {
 
 // ─── Productivity Metrics Card ────────────────────────────────────────────────
 
-class _ProductivityCard extends ConsumerWidget {
+class _ProductivityCard extends StatelessWidget {
   final EmployeeModel employee;
   final bool isDark;
 
   const _ProductivityCard({required this.employee, required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return _SurfaceCard(
       isDark: isDark,
       child: Column(
@@ -1102,7 +1093,7 @@ class _ProductivityCard extends ConsumerWidget {
   }
 }
 
-class _MetricTile extends ConsumerWidget {
+class _MetricTile extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
@@ -1116,9 +1107,8 @@ class _MetricTile extends ConsumerWidget {
     required this.color,
     required this.isDark,
   });
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.all(4),
       padding: const EdgeInsets.all(AppSpacing.s3),
@@ -1146,16 +1136,15 @@ class _MetricTile extends ConsumerWidget {
 
 // ─── Task Progress Card ───────────────────────────────────────────────────────
 
-class _TaskProgressCard extends ConsumerWidget {
+class _TaskProgressCard extends StatelessWidget {
   final List<TaskModel> tasks;
   final EmployeeModel employee;
   final bool isDark;
 
   const _TaskProgressCard(
       {required this.tasks, required this.employee, required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final completed = tasks.where((t) => t.status == TaskStatus.completed).length;
     final total = tasks.length;
     final percent = total == 0 ? 0.0 : completed / total;
@@ -1235,16 +1224,15 @@ class _TaskProgressCard extends ConsumerWidget {
   }
 }
 
-class _TaskBadge extends ConsumerWidget {
+class _TaskBadge extends StatelessWidget {
   final String label;
   final int count;
   final Color color;
 
   const _TaskBadge(
       {required this.label, required this.count, required this.color});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
@@ -1271,7 +1259,7 @@ class _TaskBadge extends ConsumerWidget {
 
 // ─── Task Item Card ───────────────────────────────────────────────────────────
 
-class _TaskItemCard extends ConsumerWidget {
+class _TaskItemCard extends StatelessWidget {
   final TaskModel task;
   final bool isDark;
 
@@ -1313,9 +1301,8 @@ class _TaskItemCard extends ConsumerWidget {
         return 'Pending';
     }
   }
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s3),
       decoration: BoxDecoration(
@@ -1399,13 +1386,12 @@ class _TaskItemCard extends ConsumerWidget {
 
 // ─── Route Timeline Card ─────────────────────────────────────────────────────
 
-class _RouteTimelineCard extends ConsumerWidget {
+class _RouteTimelineCard extends StatelessWidget {
   final bool isDark;
 
   const _RouteTimelineCard({required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final events = <dynamic>[];
 
     return _SurfaceCard(
@@ -1427,7 +1413,7 @@ class _RouteTimelineCard extends ConsumerWidget {
   }
 }
 
-class _RouteEventRow extends ConsumerWidget {
+class _RouteEventRow extends StatelessWidget {
   final RouteEventModel event;
   final bool isLast;
   final bool isDark;
@@ -1471,9 +1457,8 @@ class _RouteEventRow extends ConsumerWidget {
         return Icons.shield_rounded;
     }
   }
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1561,7 +1546,7 @@ class _RouteEventRow extends ConsumerWidget {
 
 // ─── Geofence History Card ────────────────────────────────────────────────────
 
-class _GeofenceHistoryCard extends ConsumerWidget {
+class _GeofenceHistoryCard extends StatelessWidget {
   final bool isDark;
 
   const _GeofenceHistoryCard({required this.isDark});
@@ -1589,9 +1574,8 @@ class _GeofenceHistoryCard extends ConsumerWidget {
         isEntry: false,
         isBreach: true),
   ];
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return _SurfaceCard(
       isDark: isDark,
       child: Column(
@@ -1683,7 +1667,7 @@ class _GeofenceEvent {
 
 // ─── Alert Item Card ─────────────────────────────────────────────────────────
 
-class _AlertItemCard extends ConsumerWidget {
+class _AlertItemCard extends StatelessWidget {
   final AlertModel alert;
   final bool isDark;
 
@@ -1726,9 +1710,8 @@ class _AlertItemCard extends ConsumerWidget {
         return Icons.notifications_rounded;
     }
   }
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final color = _alertColor;
 
     return Container(
@@ -1804,13 +1787,12 @@ class _AlertItemCard extends ConsumerWidget {
 
 // ─── Empty Alerts State ───────────────────────────────────────────────────────
 
-class _EmptyAlertsState extends ConsumerWidget {
+class _EmptyAlertsState extends StatelessWidget {
   final bool isDark;
 
   const _EmptyAlertsState({required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -1844,15 +1826,14 @@ class _EmptyAlertsState extends ConsumerWidget {
 
 // ─── Shared UI Primitives ─────────────────────────────────────────────────────
 
-class _SurfaceCard extends ConsumerWidget {
+class _SurfaceCard extends StatelessWidget {
   final Widget child;
   final bool isDark;
   final EdgeInsetsGeometry? padding;
 
   const _SurfaceCard({required this.child, required this.isDark}) : padding = null;
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: padding ?? const EdgeInsets.all(AppSpacing.s4),
@@ -1868,7 +1849,7 @@ class _SurfaceCard extends ConsumerWidget {
   }
 }
 
-class _StatCell extends ConsumerWidget {
+class _StatCell extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
@@ -1882,9 +1863,8 @@ class _StatCell extends ConsumerWidget {
     required this.iconColor,
     required this.isDark,
   });
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Column(
       children: [
         Icon(icon, size: 16, color: iconColor),
@@ -1904,13 +1884,12 @@ class _StatCell extends ConsumerWidget {
   }
 }
 
-class _VerticalDivider extends ConsumerWidget {
+class _VerticalDivider extends StatelessWidget {
   final bool isDark;
 
   const _VerticalDivider({required this.isDark});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       width: 1,
       height: 48,

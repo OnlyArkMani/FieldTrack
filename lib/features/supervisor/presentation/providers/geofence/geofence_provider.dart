@@ -8,9 +8,7 @@ part 'geofence_provider.g.dart';
 
 @riverpod
 GeofenceRepository geofenceRepository(GeofenceRepositoryRef ref) {
-  return GeofenceRepository(
-    GeofenceRemoteDataSource(ref.watch(geofenceRemoteDataSourceProvider)),
-  );
+  return GeofenceRepository(ref.watch(geofenceRemoteDataSourceProvider));
 }
 
 @riverpod

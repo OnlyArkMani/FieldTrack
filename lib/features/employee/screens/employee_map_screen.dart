@@ -4,7 +4,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../shared/widgets/status_chip.dart';
-import '../../../shared/models/mock_data.dart';
+
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../tracking/presentation/providers/tracking_provider.dart';
@@ -301,8 +301,7 @@ class _InfoPill extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final trackingState = ref.watch(lastKnownLocationProvider('00000000-0000-0000-0000-000000000001'));
+  Widget build(BuildContext context) {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

@@ -7,7 +7,7 @@ part of 'geofence_provider.dart';
 // **************************************************************************
 
 String _$geofenceRepositoryHash() =>
-    r'56e8cb0fe4a0127f84494832fe5a623993e39a18';
+    r'b2260019b82d4918986d9b938b6100a4565a0d78';
 
 /// See also [geofenceRepository].
 @ProviderFor(geofenceRepository)

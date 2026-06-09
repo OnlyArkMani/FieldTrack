@@ -11,6 +11,7 @@ import '../../../shared/models/employee_model.dart';
 
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/status_chip.dart';
+import '../presentation/providers/supervisor_provider.dart';
 
 class ComplianceViolationDetailScreen extends ConsumerStatefulWidget {
   final String violationId;
@@ -60,7 +61,7 @@ class _ComplianceViolationDetailScreenState extends ConsumerState<ComplianceViol
       _violation?.type == ViolationType.outsideSite;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (_violation == null) {

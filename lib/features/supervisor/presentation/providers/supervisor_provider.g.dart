@@ -7,7 +7,7 @@ part of 'supervisor_provider.dart';
 // **************************************************************************
 
 String _$supervisorRepositoryHash() =>
-    r'763c8f78104c73d84e3dd8c28fb163e95eb9d9ef';
+    r'd89b5600f2071141d696f28251614ce5cf71f71d';
 
 /// See also [supervisorRepository].
 @ProviderFor(supervisorRepository)

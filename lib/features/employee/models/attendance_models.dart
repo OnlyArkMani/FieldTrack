@@ -14,7 +14,7 @@ class ShiftResponse with _$ShiftResponse {
     String? checkInTime,
     String? checkOutTime,
     int? durationMinutes,
-    @Default<dynamic>[] List<ShiftEventResponse> events,
+    @Default([]) List<ShiftEventResponse> events,
   }) = _ShiftResponse;
 
   factory ShiftResponse.fromJson(Map<String, dynamic> json) =>

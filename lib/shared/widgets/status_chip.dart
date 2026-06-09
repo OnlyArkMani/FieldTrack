@@ -73,7 +73,7 @@ class StatusChip extends StatelessWidget {
   }
 }
 
-class _StatusDot extends ConsumerStatefulWidget {
+class _StatusDot extends StatefulWidget {
   final Color color;
   final double size;
   final bool isPulsing;
@@ -85,10 +85,10 @@ class _StatusDot extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<_StatusDot> createState() => _StatusDotState();
+  State<_StatusDot> createState() => _StatusDotState();
 }
 
-class _StatusDotState extends ConsumerState<_StatusDot>
+class _StatusDotState extends State<_StatusDot>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnim;

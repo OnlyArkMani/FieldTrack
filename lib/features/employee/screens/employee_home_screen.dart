@@ -6,6 +6,7 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
 
 import '../../../shared/models/employee_model.dart';
+import '../../supervisor/presentation/providers/supervisor_provider.dart';
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/metric_card.dart';
 import '../widgets/check_in_hero_card.dart';
@@ -21,6 +22,34 @@ class EmployeeHomeScreen extends ConsumerStatefulWidget {
 
 class _EmployeeHomeScreenState extends ConsumerState<EmployeeHomeScreen> {
   bool _isLoadingCheckIn = false;
+
+  Future<Position?> _getLocation() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Location services are disabled.')));
+      return null;
+    }
+
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Location permissions are denied.')));
+        return null;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Location permissions are permanently denied, we cannot request permissions.')));
+      return null;
+    } 
+
+    return await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+  }
+
 
   @override
   void initState() {
@@ -123,8 +152,8 @@ class _EmployeeHomeScreenState extends ConsumerState<EmployeeHomeScreen> {
                         onCheckIn: () async {
                           setState(() => _isLoadingCheckIn = true);
                           try {
-                            final pos = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
-                            await ref.read(attendanceProvider.notifier).checkIn(lat: pos.latitude, lng: pos.longitude);
+                            final pos = await _getLocation();
+                            await ref.read(attendanceProvider.notifier).checkIn(lat: pos?.latitude ?? 0.0, lng: pos?.longitude ?? 0.0);
                           } catch(e) {
                             await ref.read(attendanceProvider.notifier).checkIn(lat: 0.0, lng: 0.0);
                           }
@@ -133,8 +162,8 @@ class _EmployeeHomeScreenState extends ConsumerState<EmployeeHomeScreen> {
                         onCheckOut: () async {
                           setState(() => _isLoadingCheckIn = true);
                           try {
-                            final pos = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
-                            await ref.read(attendanceProvider.notifier).checkOut(lat: pos.latitude, lng: pos.longitude);
+                            final pos = await _getLocation();
+                            await ref.read(attendanceProvider.notifier).checkOut(lat: pos?.latitude ?? 0.0, lng: pos?.longitude ?? 0.0);
                           } catch(e) {
                             await ref.read(attendanceProvider.notifier).checkOut(lat: 0.0, lng: 0.0);
                           }
@@ -291,7 +320,7 @@ class _ActivityRow extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s3),
       decoration: BoxDecoration(

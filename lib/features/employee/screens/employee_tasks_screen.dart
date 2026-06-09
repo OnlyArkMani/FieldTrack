@@ -33,7 +33,7 @@ class _EmployeeTasksScreenState extends ConsumerState<EmployeeTasksScreen>
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
@@ -53,21 +53,21 @@ class _EmployeeTasksScreenState extends ConsumerState<EmployeeTasksScreen>
       body: TabBarView(
         controller: _tabController,
         children: [
-          _TaskList(tasks: <dynamic>[], isDark: isDark),
+          _TaskList(tasks: <TaskModel>[], isDark: isDark),
           _TaskList(
-            tasks: <dynamic>[]
+            tasks: <TaskModel>[]
                 .where((t) => t.status == TaskStatus.pending)
                 .toList(),
             isDark: isDark,
           ),
           _TaskList(
-            tasks: <dynamic>[]
+            tasks: <TaskModel>[]
                 .where((t) => t.status == TaskStatus.inProgress)
                 .toList(),
             isDark: isDark,
           ),
           _TaskList(
-            tasks: <dynamic>[]
+            tasks: <TaskModel>[]
                 .where((t) => t.status == TaskStatus.completed)
                 .toList(),
             isDark: isDark,

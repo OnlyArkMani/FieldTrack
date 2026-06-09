@@ -7,7 +7,7 @@ part of 'compliance_provider.dart';
 // **************************************************************************
 
 String _$complianceRepositoryHash() =>
-    r'e637c2acc0dd834ac23d696080e4646530170331';
+    r'af362a789781527898bda35b848c02d6c3124bc9';
 
 /// See also [complianceRepository].
 @ProviderFor(complianceRepository)

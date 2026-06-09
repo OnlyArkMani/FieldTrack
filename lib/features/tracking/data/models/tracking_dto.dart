@@ -56,7 +56,7 @@ class DailyRouteResponse with _$DailyRouteResponse {
     required String employeeId,
     required String date,
     required double totalDistanceKm,
-    @Default<dynamic>[] List<LocationRecordResponse> locations,
+    @Default([]) List<LocationRecordResponse> locations,
   }) = _DailyRouteResponse;
 
   factory DailyRouteResponse.fromJson(Map<String, dynamic> json) =>

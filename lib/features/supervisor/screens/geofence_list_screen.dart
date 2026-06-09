@@ -8,6 +8,7 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/models/employee_model.dart';
+import '../presentation/providers/supervisor_provider.dart';
 
 
 class GeofenceListScreen extends ConsumerStatefulWidget {
@@ -70,7 +71,7 @@ class _GeofenceListScreenState extends ConsumerState<GeofenceListScreen>
       (ref.watch(geofencesProvider).valueOrNull ?? []).fold(0, (s, g) => s + g.violationsToday);
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final filtered = _filtered;
 
@@ -834,13 +835,13 @@ class _GeofenceCard extends ConsumerWidget {
 
 // ─── Breach Banner ───────────────────────────────────────────────────────────
 
-class _BreachBanner extends ConsumerWidget {
+class _BreachBanner extends StatelessWidget {
   final GeofenceModel geofence;
   final bool isDark;
   const _BreachBanner({required this.geofence, required this.isDark});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.s3, vertical: AppSpacing.s2),
@@ -883,7 +884,7 @@ class _BreachBanner extends ConsumerWidget {
 
 // ─── Assigned Employees Row ───────────────────────────────────────────────────
 
-class _AssignedEmployeesRow extends ConsumerWidget {
+class _AssignedEmployeesRow extends StatelessWidget {
   final List<EmployeeModel> employees;
   final int totalCount;
   final bool isDark;
@@ -895,7 +896,7 @@ class _AssignedEmployeesRow extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final showing = employees.take(4).toList();
     final overflow = totalCount - showing.length;
 
@@ -983,7 +984,7 @@ class _AssignedEmployeesRow extends ConsumerWidget {
 
 // ─── Mock Map Preview ─────────────────────────────────────────────────────────
 
-class _MockMapPreview extends ConsumerWidget {
+class _MockMapPreview extends StatelessWidget {
   final GeofenceModel geofence;
   final bool isDark;
   final Animation<double> pulseAnimation;
@@ -995,7 +996,7 @@ class _MockMapPreview extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: pulseAnimation,
       builder: (context, _) {
@@ -1270,7 +1271,7 @@ class _GeofenceCardSkeletonState extends ConsumerState<_GeofenceCardSkeleton>
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _shimmer,
       builder: (_, _) {
@@ -1297,7 +1298,7 @@ class _GeofenceCardSkeletonState extends ConsumerState<_GeofenceCardSkeleton>
 
 // ─── Sub-widgets ─────────────────────────────────────────────────────────────
 
-class _KpiTile extends ConsumerWidget {
+class _KpiTile extends StatelessWidget {
   final String label;
   final String value;
   final Color color;
@@ -1315,7 +1316,7 @@ class _KpiTile extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Container(
       width: 115,
       margin: const EdgeInsets.only(right: AppSpacing.s3),
@@ -1352,7 +1353,7 @@ class _KpiTile extends ConsumerWidget {
   }
 }
 
-class _FilterChip extends ConsumerWidget {
+class _FilterChip extends StatelessWidget {
   final String label;
   final IconData? icon;
   final bool isSelected;
@@ -1370,7 +1371,7 @@ class _FilterChip extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final active = color ?? AppColors.primary600;
     return GestureDetector(
       onTap: onTap,
@@ -1416,7 +1417,7 @@ class _FilterChip extends ConsumerWidget {
   }
 }
 
-class _InfoChip extends ConsumerWidget {
+class _InfoChip extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool isDark;
@@ -1430,7 +1431,7 @@ class _InfoChip extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final c = color;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -1464,7 +1465,7 @@ class _InfoChip extends ConsumerWidget {
   }
 }
 
-class _ActiveBadge extends ConsumerWidget {
+class _ActiveBadge extends StatelessWidget {
   final bool isActive;
   final Animation<double> pulseAnimation;
 
@@ -1472,7 +1473,7 @@ class _ActiveBadge extends ConsumerWidget {
       {required this.isActive, required this.pulseAnimation});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: pulseAnimation,
       builder: (_, _) {
@@ -1513,7 +1514,7 @@ class _ActiveBadge extends ConsumerWidget {
   }
 }
 
-class _IconAction extends ConsumerWidget {
+class _IconAction extends StatelessWidget {
   final IconData icon;
   final Color color;
   final String label;
@@ -1529,7 +1530,7 @@ class _IconAction extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Tooltip(
       message: label,
       child: GestureDetector(
@@ -1547,14 +1548,14 @@ class _IconAction extends ConsumerWidget {
   }
 }
 
-class _EmptyState extends ConsumerWidget {
+class _EmptyState extends StatelessWidget {
   final bool isDark;
   final bool hasQuery;
 
   const _EmptyState({required this.isDark, required this.hasQuery});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.s8),

@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
-import '../../../core/router/app_router.dart';
-
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/auth_provider.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -20,21 +16,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(milliseconds: 2500), () {
-      if (!mounted) return;
-      final authState = ref.read(authProvider);
-      if (authState.isAuthenticated) {
-        if (authState.userRole == 'admin') {
-          context.go(AppRoutes.adminOverview);
-        } else if (authState.userRole == 'supervisor') {
-          context.go(AppRoutes.supervisorDashboard);
-        } else {
-          context.go(AppRoutes.employeeHome);
-        }
-      } else {
-        context.go(AppRoutes.login);
-      }
-    });
+
   }
 
   @override

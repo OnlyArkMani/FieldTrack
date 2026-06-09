@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../core/network/api_client.dart';
 import '../../../../../core/network/api_response_parser.dart';
-import '../models/compliance/compliance_dto.dart';
+import '../../models/compliance/compliance_dto.dart';
 
 final complianceRemoteDataSourceProvider = Provider<ComplianceRemoteDataSource>((ref) {
   return ComplianceRemoteDataSource(ref.watch(apiClientProvider));

@@ -1,5 +1,5 @@
-import '../../data/datasources/geofence/geofence_remote_data_source.dart';
-import '../../data/models/geofence/geofence_dto.dart';
+import '../../../data/datasources/geofence/geofence_remote_data_source.dart';
+import '../../../data/models/geofence/geofence_dto.dart';
 
 class GeofenceRepository {
   final GeofenceRemoteDataSource _api;

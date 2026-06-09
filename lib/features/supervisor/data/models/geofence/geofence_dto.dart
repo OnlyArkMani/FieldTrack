@@ -4,7 +4,7 @@ part 'geofence_dto.freezed.dart';
 part 'geofence_dto.g.dart';
 
 @freezed
-class GeofenceDto with _ {
+class GeofenceDto with _$GeofenceDto {
   const factory GeofenceDto({
     required String id,
     required String siteId,
@@ -18,5 +18,5 @@ class GeofenceDto with _ {
     required List<String> assignedEmployeeIds,
   }) = _GeofenceDto;
 
-  factory GeofenceDto.fromJson(Map<String, dynamic> json) => _(json);
+  factory GeofenceDto.fromJson(Map<String, dynamic> json) => _$GeofenceDtoFromJson(json);
 }

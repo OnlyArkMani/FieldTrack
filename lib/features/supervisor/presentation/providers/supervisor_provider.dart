@@ -4,13 +4,13 @@ import '../../data/datasources/supervisor_remote_data_source.dart';
 
 import '../../../../shared/models/employee_model.dart';
 
+export 'missing_providers.dart';
+
 part 'supervisor_provider.g.dart';
 
 @riverpod
 SupervisorRepository supervisorRepository(SupervisorRepositoryRef ref) {
-  return SupervisorRepository(
-    SupervisorRemoteDataSource(ref.watch(supervisorRemoteDataSourceProvider)),
-  );
+  return SupervisorRepository(ref.watch(supervisorRemoteDataSourceProvider));
 }
 
 @riverpod

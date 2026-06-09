@@ -24,4 +24,4 @@ final monthlyStatsProvider = Provider<Map<String, dynamic>>((ref) => {
 
 // Notifications provider
 final employeeNotificationsProvider =
-    Provider<List<AlertModel>>((ref) => <dynamic>[]);
+    Provider<List<AlertModel>>((ref) => <AlertModel>[]);

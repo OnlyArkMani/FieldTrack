@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
-import 'jwt_interceptor.dart';
+import 'package:dio/dio.dart';
+import 'dio_config.dart';
+import 'auth_interceptor.dart';
 import 'refresh_token_interceptor.dart';
 
 // Provide the base URL based on environment
@@ -22,7 +24,7 @@ final dioProvider = Provider<Dio>((ref) {
   );
 
   dio.interceptors.addAll([
-    JwtInterceptor(ref),
+    AuthInterceptor(ref),
     RefreshTokenInterceptor(dio: dio, ref: ref),
     if (kDebugMode)
       LogInterceptor(

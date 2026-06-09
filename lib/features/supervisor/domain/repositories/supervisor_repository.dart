@@ -1,4 +1,4 @@
-import '../data/datasources/supervisor_remote_data_source.dart';
+import '../../data/datasources/supervisor_remote_data_source.dart';
 import '../../../../shared/models/employee_model.dart';
 
 class SupervisorRepository {

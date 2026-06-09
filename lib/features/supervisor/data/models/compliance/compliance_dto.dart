@@ -4,18 +4,18 @@ part 'compliance_dto.freezed.dart';
 part 'compliance_dto.g.dart';
 
 @freezed
-class ComplianceSnapshot with _ {
+class ComplianceSnapshot with _$ComplianceSnapshot {
   const factory ComplianceSnapshot({
     required double overallScore,
     required int activeViolations,
     required int resolvedToday,
   }) = _ComplianceSnapshot;
 
-  factory ComplianceSnapshot.fromJson(Map<String, dynamic> json) => _(json);
+  factory ComplianceSnapshot.fromJson(Map<String, dynamic> json) => _$ComplianceSnapshotFromJson(json);
 }
 
 @freezed
-class ComplianceViolation with _ {
+class ComplianceViolation with _$ComplianceViolation {
   const factory ComplianceViolation({
     required String id,
     required String type,
@@ -27,5 +27,5 @@ class ComplianceViolation with _ {
     required String severity,
   }) = _ComplianceViolation;
 
-  factory ComplianceViolation.fromJson(Map<String, dynamic> json) => _(json);
+  factory ComplianceViolation.fromJson(Map<String, dynamic> json) => _$ComplianceViolationFromJson(json);
 }

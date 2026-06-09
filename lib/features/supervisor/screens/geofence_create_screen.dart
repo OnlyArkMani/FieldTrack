@@ -8,6 +8,7 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/models/employee_model.dart';
+import '../presentation/providers/supervisor_provider.dart';
 
 import '../../../shared/widgets/app_avatar.dart';
 
@@ -85,7 +86,7 @@ class _GeofenceCreateScreenState extends ConsumerState<GeofenceCreateScreen> {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
@@ -809,7 +810,7 @@ class _SiteDropdownState extends ConsumerState<_SiteDropdown> {
   bool _open = false;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

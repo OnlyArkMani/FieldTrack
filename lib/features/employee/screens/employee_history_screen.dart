@@ -4,7 +4,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../shared/models/mock_data.dart';
+
 import '../../../shared/models/employee_model.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -149,7 +149,7 @@ class EmployeeHistoryScreen extends ConsumerWidget {
 
 // ── Summary Chip ───────────────────────────────────────────────────────────
 
-class _SummaryChip extends StatelessWidget {
+class _SummaryChip extends ConsumerWidget {
   final IconData icon;
   final String label;
   final Color color;
@@ -191,7 +191,7 @@ class _SummaryChip extends StatelessWidget {
 
 // ── Timeline Row ───────────────────────────────────────────────────────────
 
-class _TimelineRow extends StatelessWidget {
+class _TimelineRow extends ConsumerWidget {
   final RouteEventModel event;
   final bool isLast;
   final bool isDark;

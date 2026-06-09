@@ -7,6 +7,7 @@ import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 
 import '../../../shared/models/employee_model.dart';
+import '../presentation/providers/supervisor_provider.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../../shared/widgets/app_avatar.dart';
 import '../../../shared/widgets/notification_card.dart';

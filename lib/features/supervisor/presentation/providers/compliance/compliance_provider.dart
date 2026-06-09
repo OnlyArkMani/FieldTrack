@@ -8,9 +8,7 @@ part 'compliance_provider.g.dart';
 
 @riverpod
 ComplianceRepository complianceRepository(ComplianceRepositoryRef ref) {
-  return ComplianceRepository(
-    ComplianceRemoteDataSource(ref.watch(complianceRemoteDataSourceProvider)),
-  );
+  return ComplianceRepository(ref.watch(complianceRemoteDataSourceProvider));
 }
 
 @riverpod

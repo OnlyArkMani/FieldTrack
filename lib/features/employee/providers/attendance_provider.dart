@@ -28,6 +28,9 @@ class AttendanceNotifier extends StateNotifier<AsyncValue<ShiftResponse?>> {
   }
 
   Future<bool> checkIn({String? siteId, double? lat, double? lng, String? notes}) async {
+    if (state.valueOrNull != null && state.valueOrNull!.checkInTime != null) {
+      return false; // Prevent double check-in
+    }
     try {
       final request = CheckInRequest(siteId: siteId, latitude: lat, longitude: lng, notes: notes);
       final response = await _repository.checkIn(request);

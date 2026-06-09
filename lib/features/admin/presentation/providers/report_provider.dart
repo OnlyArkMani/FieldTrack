@@ -9,7 +9,7 @@ part 'report_provider.g.dart';
 @riverpod
 ReportRepository reportRepository(ReportRepositoryRef ref) {
   return ReportRepository(
-    ReportRemoteDataSource(ref.watch(reportRemoteDataSourceProvider)),
+    ref.watch(reportRemoteDataSourceProvider),
   );
 }
 

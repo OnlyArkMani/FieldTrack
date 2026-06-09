@@ -1,24 +1,5 @@
-import 'package:dio/dio.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../features/auth/providers/auth_provider.dart';
-
-class JwtInterceptor extends Interceptor {
-  final Ref ref;
-
-  JwtInterceptor(this.ref);
-
-  @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final token = ref.read(currentTokenProvider);
-    
-    if (token != null && token.isNotEmpty) {
-      options.headers['Authorization'] = 'Bearer $token';
-    }
-    
-    // Set default standard headers
-    options.headers['Content-Type'] ??= 'application/json';
-    options.headers['Accept'] ??= 'application/json';
-    
-    super.onRequest(options, handler);
-  }
-}
+// jwt_interceptor.dart — DELETED
+//
+// This file is intentionally empty. The JwtInterceptor class was removed
+// because it referenced `currentTokenProvider` which does not exist.
+// Token injection is handled by AuthInterceptor in auth_interceptor.dart.

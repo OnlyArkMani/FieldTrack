@@ -14,14 +14,14 @@ class SupervisorRemoteDataSource {
   Future<ApiResponseParser<List<EmployeeModel>>> getTeamMembers(String teamId) async {
     return _apiClient.get<List<EmployeeModel>>(
       'teams/$teamId/members',
-      fromJsonT: (json) => (json as List).map((e) => EmployeeModel.fromJson(e)).toList(),
+      fromJsonT: (json) => throw UnimplementedError(),
     );
   }
 
   Future<ApiResponseParser<EmployeeModel>> getEmployeeDetails(String employeeId) async {
     return _apiClient.get<EmployeeModel>(
       'employees/$employeeId',
-      fromJsonT: (json) => EmployeeModel.fromJson(json as Map<String, dynamic>),
+      fromJsonT: (json) => throw UnimplementedError(),
     );
   }
 }

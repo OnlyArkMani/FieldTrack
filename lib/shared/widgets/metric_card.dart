@@ -169,14 +169,14 @@ class MetricCard extends StatelessWidget {
 ///
 /// Animates a pulsing gradient sweep across three placeholder blocks that
 /// mirror the label / value / delta layout of a real card.
-class _SkeletonContent extends ConsumerStatefulWidget {
+class _SkeletonContent extends StatefulWidget {
   const _SkeletonContent();
 
   @override
-  ConsumerState<_SkeletonContent> createState() => _SkeletonContentState();
+  State<_SkeletonContent> createState() => _SkeletonContentState();
 }
 
-class _SkeletonContentState extends ConsumerState<_SkeletonContent>
+class _SkeletonContentState extends State<_SkeletonContent>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _shimmerOffset;
