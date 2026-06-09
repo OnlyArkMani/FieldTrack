@@ -95,8 +95,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             : AppRoutes.splash;
       }
 
-      // Not authenticated → only allow public routes
+      // Not authenticated → only allow public routes, redirect splash to login
       if (!auth.isAuthenticated) {
+        if (state.matchedLocation == AppRoutes.splash) {
+          return AppRoutes.login;
+        }
         return isPublic ? null : AppRoutes.login;
       }
 
@@ -400,11 +403,18 @@ Page<void> _buildPage(Widget child, GoRouterState state) {
     key: state.pageKey,
     child: child,
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curve = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
       return FadeTransition(
-        opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
-        child: child,
+        opacity: curve,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0.0, 0.05),
+            end: Offset.zero,
+          ).animate(curve),
+          child: child,
+        ),
       );
     },
-    transitionDuration: const Duration(milliseconds: 200),
+    transitionDuration: const Duration(milliseconds: 300),
   );
 }

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
+import '../../../core/theme/app_theme.dart';
 
 class SupervisorShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
@@ -20,15 +21,23 @@ class SupervisorShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
+      extendBody: true,
       body: navigationShell,
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: isDark ? AppColors.darkSurface : AppColors.white,
-          border: Border(top: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.gray200)),
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), offset: const Offset(0, -4), blurRadius: 12)],
-        ),
-        child: SafeArea(
-          child: SizedBox(
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          margin: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.darkSurface : AppColors.white.withValues(alpha: 0.95),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+              width: 1.5,
+            ),
+            boxShadow: AppTheme.shadowOverlay,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: SizedBox(
             height: AppSpacing.bottomNavHeight,
             child: Row(
               children: List.generate(_tabs.length, (index) {
@@ -71,7 +80,8 @@ class SupervisorShell extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ),
+  );
   }
 }
 

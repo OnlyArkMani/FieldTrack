@@ -53,25 +53,37 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
   Future<void> checkAutoLogin() async {
     state = state.copyWith(isLoading: true);
-    final jwt = await _storage.getJwt();
-    final role = await _storage.getRole();
-    
-    if (jwt != null && jwt.isNotEmpty) {
-      state = state.copyWith(
-        isAuthenticated: true,
-        isLoading: false,
-        jwtToken: jwt,
-        userRole: role ?? 'employee', 
-      );
-    } else {
+    try {
+      final startTime = DateTime.now();
+      
+      final jwt = await _storage.getJwt();
+      final role = await _storage.getRole();
+      
+      final elapsed = DateTime.now().difference(startTime);
+      if (elapsed.inMilliseconds < 2000) {
+        await Future.delayed(Duration(milliseconds: 2000 - elapsed.inMilliseconds));
+      }
+      
+      if (jwt != null && jwt.isNotEmpty) {
+        state = state.copyWith(
+          isAuthenticated: true,
+          isLoading: false,
+          jwtToken: jwt,
+          userRole: role ?? 'employee', 
+        );
+      } else {
+        state = state.copyWith(isLoading: false, isAuthenticated: false);
+      }
+    } catch (e) {
+      // If secure storage fails (e.g. on web or due to platform issues), fail gracefully
       state = state.copyWith(isLoading: false, isAuthenticated: false);
     }
   }
 
-  Future<bool> login(String username, String password) async {
+  Future<bool> login(String email, String password) async {
     state = state.copyWith(isLoading: true, error: null);
     try {
-      final response = await _repository.login(username, password);
+      final response = await _repository.login(email, password);
       
       if (response.success && response.data != null) {
         final data = response.data!;

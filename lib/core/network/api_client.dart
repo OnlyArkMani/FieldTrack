@@ -11,6 +11,8 @@ final apiClientProvider = Provider<ApiClient>((ref) {
 class ApiClient {
   final Dio _dio;
 
+  Dio get dio => _dio;
+
   ApiClient(this._dio);
 
   Future<ApiResponseParser<T>> get<T>(

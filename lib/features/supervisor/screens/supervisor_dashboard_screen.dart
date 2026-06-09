@@ -164,8 +164,11 @@ class _KPICard extends ConsumerWidget {
       padding: const EdgeInsets.all(AppSpacing.s4),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurface : AppColors.white,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.gray200),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+        border: Border.all(
+          color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+          width: 1.5,
+        ),
         boxShadow: AppTheme.shadowLow,
       ),
       child: Column(
@@ -192,8 +195,11 @@ class _TeamMemberRow extends ConsumerWidget {
       padding: AppSpacing.listRowPadding,
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurface : AppColors.white,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.gray200),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+        border: Border.all(
+          color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+          width: 1.5,
+        ),
         boxShadow: AppTheme.shadowLow,
       ),
       child: Row(

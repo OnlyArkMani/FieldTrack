@@ -3,16 +3,16 @@ import 'package:flutter/material.dart';
 /// FieldTrack Design System — Color Tokens
 /// Warm-biased neutrals + Indigo primary + semantic palette
 abstract class AppColors {
-  // ─── Brand / Primary (Indigo) ──────────────────────────────────
-  static const Color primary50 = Color(0xFFEEF2FF);
-  static const Color primary100 = Color(0xFFE0E7FF);
-  static const Color primary200 = Color(0xFFC7D2FE);
-  static const Color primary400 = Color(0xFF818CF8);
-  static const Color primary500 = Color(0xFF6366F1);
-  static const Color primary600 = Color(0xFF4F46E5); // PRIMARY BRAND
-  static const Color primary700 = Color(0xFF4338CA);
-  static const Color primary800 = Color(0xFF3730A3);
-  static const Color primary900 = Color(0xFF312E81);
+  // ─── Brand / Primary (Lime Green) ──────────────────────────────
+  static const Color primary50 = Color(0xFFF7FEE7);
+  static const Color primary100 = Color(0xFFECFCCB);
+  static const Color primary200 = Color(0xFFD9F99D);
+  static const Color primary400 = Color(0xFFA3E635);
+  static const Color primary500 = Color(0xFF84CC16);
+  static const Color primary600 = Color(0xFF84CC16); // PRIMARY BRAND
+  static const Color primary700 = Color(0xFF4D7C0F);
+  static const Color primary800 = Color(0xFF3F6212);
+  static const Color primary900 = Color(0xFF365314);
 
   // ─── Accent (Amber) ────────────────────────────────────────────
   static const Color amber50 = Color(0xFFFFFBEB);
@@ -60,7 +60,7 @@ abstract class AppColors {
 
   // ─── Neutral (Warm Stone) ──────────────────────────────────────
   static const Color white = Color(0xFFFFFFFF);
-  static const Color gray50 = Color(0xFFFAFAF9);  // APP BACKGROUND
+  static const Color gray50 = Color(0xFFF5F7EC);  // APP BACKGROUND
   static const Color gray100 = Color(0xFFF5F5F4);
   static const Color gray200 = Color(0xFFE7E5E4);
   static const Color gray300 = Color(0xFFD6D3D1);

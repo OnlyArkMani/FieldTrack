@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_typography.dart';
 import '../../core/constants/app_spacing.dart';
+import '../../core/theme/app_theme.dart';
 import '../../features/notification/models/notification_models.dart';
 
 // ─── NotificationCard ─────────────────────────────────────────────────────────
@@ -114,13 +115,14 @@ class NotificationCard extends StatelessWidget {
         curve: Curves.easeOut,
         decoration: BoxDecoration(
           color: backgroundColor,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
           border: Border(
             left: BorderSide(color: _leftBorderColor, width: 3),
-            top: BorderSide(color: borderColor),
-            right: BorderSide(color: borderColor),
-            bottom: BorderSide(color: borderColor),
+            top: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5)),
+            right: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5)),
+            bottom: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5)),
           ),
+          boxShadow: AppTheme.shadowMedium,
         ),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.s4),
@@ -314,18 +316,12 @@ class AppToast extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkElevated : AppColors.white,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
         border: Border.all(
-          color: isDark ? AppColors.darkBorder : AppColors.gray200,
-          width: 1,
+          color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+          width: 1.5,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.12),
-            blurRadius: 24,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        boxShadow: AppTheme.shadowOverlay,
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(

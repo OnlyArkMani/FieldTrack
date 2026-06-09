@@ -193,17 +193,20 @@ class _TaskCard extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurface : AppColors.white,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
         border: Border(
           left: BorderSide(color: _statusColor, width: 4),
           top: BorderSide(
-            color: isDark ? AppColors.darkBorder : AppColors.gray200,
+            color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+            width: 1.5,
           ),
           right: BorderSide(
-            color: isDark ? AppColors.darkBorder : AppColors.gray200,
+            color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+            width: 1.5,
           ),
           bottom: BorderSide(
-            color: isDark ? AppColors.darkBorder : AppColors.gray200,
+            color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+            width: 1.5,
           ),
         ),
         boxShadow: AppTheme.shadowLow,

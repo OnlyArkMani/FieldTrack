@@ -5,7 +5,11 @@ import 'auth_interceptor.dart';
 import 'refresh_token_interceptor.dart';
 
 final baseUrlProvider = Provider<String>((ref) {
-  return 'http://10.0.2.2:8080/api/v1'; 
+  if (kIsWeb) {
+    return 'http://localhost:8081/api/v1';
+  } else {
+    return 'http://10.0.2.2:8081/api/v1'; 
+  }
 });
 
 final dioConfigProvider = Provider<Dio>((ref) {

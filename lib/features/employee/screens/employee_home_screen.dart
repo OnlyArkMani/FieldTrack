@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
-
+import '../../../core/theme/app_theme.dart';
 import '../../../shared/models/employee_model.dart';
 import '../../supervisor/presentation/providers/supervisor_provider.dart';
 import '../../../shared/widgets/app_avatar.dart';
@@ -325,10 +325,12 @@ class _ActivityRow extends ConsumerWidget {
       padding: const EdgeInsets.all(AppSpacing.s3),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurface : AppColors.white,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
         border: Border.all(
-          color: isDark ? AppColors.darkBorder : AppColors.gray200,
+          color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+          width: 1.5,
         ),
+        boxShadow: AppTheme.shadowLow,
       ),
       child: Row(
         children: [

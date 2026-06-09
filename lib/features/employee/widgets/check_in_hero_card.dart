@@ -104,10 +104,10 @@ class _CheckedOutCardState extends ConsumerState<_CheckedOutCard> {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s5),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF4F46E5), Color(0xFF6366F1)],
+          colors: [AppColors.primary600, AppColors.primary400],
         ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
         boxShadow: AppTheme.shadowPrimary,

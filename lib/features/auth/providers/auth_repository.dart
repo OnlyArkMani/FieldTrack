@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'auth_remote_data_source.dart';
 import '../../../core/network/api_response_parser.dart';
 
@@ -11,8 +13,9 @@ class AuthRepository {
 
   AuthRepository(this._remoteDataSource);
 
-  Future<ApiResponseParser<Map<String, dynamic>>> login(String username, String password) async {
-    return _remoteDataSource.login(username, password);
+  Future<ApiResponseParser<Map<String, dynamic>>> login(String email, String password) async {
+    debugPrint('AuthRepository.login() called with email: $email');
+    return _remoteDataSource.login(email, password);
   }
 
   Future<ApiResponseParser<Map<String, dynamic>>> refresh(String refreshToken) async {

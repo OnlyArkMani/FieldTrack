@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../shared/models/employee_model.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../../shared/widgets/app_avatar.dart';
@@ -63,7 +64,11 @@ class SupervisorMapScreen extends ConsumerWidget {
                     decoration: BoxDecoration(
                       color: isDark ? AppColors.darkSurface : AppColors.white,
                       borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
-                      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.10), blurRadius: 12, offset: const Offset(0, 2))],
+                      border: Border.all(
+                        color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+                        width: 1.5,
+                      ),
+                      boxShadow: AppTheme.shadowMedium,
                     ),
                     child: Row(
                       children: [
@@ -107,11 +112,18 @@ class SupervisorMapScreen extends ConsumerWidget {
       builder: (_) => Container(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.darkSurface : AppColors.white,
+          color: isDark ? AppColors.darkSurface : AppColors.white.withValues(alpha: 0.95),
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(AppSpacing.radiusXl),
             topRight: Radius.circular(AppSpacing.radiusXl),
           ),
+          border: Border(
+            top: BorderSide(
+              color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+              width: 1.5,
+            ),
+          ),
+          boxShadow: AppTheme.shadowOverlay,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -194,10 +206,10 @@ class _FilterPill extends ConsumerWidget {
       margin: const EdgeInsets.only(right: AppSpacing.s2),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
       decoration: BoxDecoration(
-        color: isSelected ? AppColors.primary600 : (isDark ? AppColors.darkSurface : AppColors.white),
+        color: isSelected ? AppColors.primary600 : (isDark ? AppColors.darkSurface : AppColors.white.withValues(alpha: 0.6)),
         borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
-        border: Border.all(color: isSelected ? AppColors.primary600 : (isDark ? AppColors.darkBorder : AppColors.gray200)),
-        boxShadow: isSelected ? [] : [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 4)],
+        border: Border.all(color: isSelected ? AppColors.primary600 : (isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5))),
+        boxShadow: isSelected ? AppTheme.shadowPrimary : AppTheme.shadowLow,
       ),
       child: Text(
         label,

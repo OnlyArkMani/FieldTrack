@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
+import '../../../core/theme/app_theme.dart';
 
 import '../../../shared/widgets/app_avatar.dart';
 
@@ -65,12 +66,11 @@ class AdminMapScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: isDark ? AppColors.darkSurface : AppColors.white,
                         borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.10),
-                            blurRadius: 12,
-                          ),
-                        ],
+                        border: Border.all(
+                          color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+                          width: 1.5,
+                        ),
+                        boxShadow: AppTheme.shadowMedium,
                       ),
                       child: Row(
                         children: [
@@ -97,12 +97,11 @@ class AdminMapScreen extends ConsumerWidget {
                     decoration: BoxDecoration(
                       color: isDark ? AppColors.darkSurface : AppColors.white,
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.10),
-                          blurRadius: 8,
-                        ),
-                      ],
+                      border: Border.all(
+                        color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+                        width: 1.5,
+                      ),
+                      boxShadow: AppTheme.shadowMedium,
                     ),
                     child: Icon(
                       Icons.layers_rounded,

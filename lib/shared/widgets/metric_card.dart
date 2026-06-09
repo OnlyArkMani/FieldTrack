@@ -78,12 +78,12 @@ class MetricCard extends StatelessWidget {
         padding: AppSpacing.cardPadding,
         decoration: BoxDecoration(
           color: isDark ? AppColors.darkSurface : AppColors.white,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
           border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.gray200,
-            width: 1,
+            color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+            width: 1.5,
           ),
-          boxShadow: AppTheme.shadowLow,
+          boxShadow: AppTheme.shadowMedium,
         ),
         child: isLoading
             ? const _SkeletonContent()
@@ -331,11 +331,12 @@ class DualMetricCard extends StatelessWidget {
       padding: AppSpacing.cardPadding,
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkSurface : AppColors.white,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
         border: Border.all(
-          color: isDark ? AppColors.darkBorder : AppColors.gray200,
+          color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+          width: 1.5,
         ),
-        boxShadow: AppTheme.shadowLow,
+        boxShadow: AppTheme.shadowMedium,
       ),
       child: Row(
         children: [

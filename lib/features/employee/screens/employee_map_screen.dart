@@ -3,8 +3,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/constants/app_spacing.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/status_chip.dart';
-
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../tracking/presentation/providers/tracking_provider.dart';
@@ -114,13 +114,11 @@ class EmployeeMapScreen extends ConsumerWidget {
                       color: isDark ? AppColors.darkSurface : AppColors.white,
                       borderRadius:
                           BorderRadius.circular(AppSpacing.radiusFull),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.10),
-                          blurRadius: 12,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
+                      border: Border.all(
+                        color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+                        width: 1.5,
+                      ),
+                      boxShadow: AppTheme.shadowMedium,
                     ),
                     child: Row(
                       children: [
@@ -149,12 +147,11 @@ class EmployeeMapScreen extends ConsumerWidget {
                     decoration: BoxDecoration(
                       color: isDark ? AppColors.darkSurface : AppColors.white,
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.10),
-                          blurRadius: 8,
-                        ),
-                      ],
+                      border: Border.all(
+                        color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+                        width: 1.5,
+                      ),
+                      boxShadow: AppTheme.shadowMedium,
                     ),
                     child: Icon(
                       Icons.layers_rounded,
@@ -174,20 +171,20 @@ class EmployeeMapScreen extends ConsumerWidget {
             right: 0,
             child: Container(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkSurface : AppColors.white,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(AppSpacing.radiusXl),
-                  topRight: Radius.circular(AppSpacing.radiusXl),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.12),
-                    offset: const Offset(0, -4),
-                    blurRadius: 24,
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkSurface : AppColors.white.withValues(alpha: 0.95),
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(AppSpacing.radiusXl),
+                    topRight: Radius.circular(AppSpacing.radiusXl),
                   ),
-                ],
-              ),
+                  border: Border(
+                    top: BorderSide(
+                      color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+                      width: 1.5,
+                    ),
+                  ),
+                  boxShadow: AppTheme.shadowOverlay,
+                ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

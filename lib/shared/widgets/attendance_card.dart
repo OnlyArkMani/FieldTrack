@@ -27,9 +27,12 @@ class AttendanceCard extends StatelessWidget {
         padding: AppSpacing.listRowPadding,
         decoration: BoxDecoration(
           color: isDark ? AppColors.darkSurface : AppColors.white,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.gray200),
-          boxShadow: AppTheme.shadowLow,
+          borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+          border: Border.all(
+            color: isDark ? AppColors.darkBorder : AppColors.white.withValues(alpha: 0.5),
+            width: 1.5,
+          ),
+          boxShadow: AppTheme.shadowMedium,
         ),
         child: Row(
           children: [

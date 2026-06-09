@@ -8,8 +8,13 @@ import 'refresh_token_interceptor.dart';
 
 // Provide the base URL based on environment
 final baseUrlProvider = Provider<String>((ref) {
-  // Use 10.0.2.2 for Android emulator testing against localhost
-  return 'http://10.0.2.2:8080/api/v1'; 
+  if (kIsWeb) {
+    // For Web browser
+    return 'http://localhost:8081/api/v1';
+  } else {
+    // For Android emulator testing against localhost
+    return 'http://10.0.2.2:8081/api/v1'; 
+  }
 });
 
 final dioProvider = Provider<Dio>((ref) {
